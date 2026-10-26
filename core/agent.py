@@ -1,20 +1,12 @@
 import asyncio
-import hashlib
-import json
-import os
 import re
 from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain_deepseek import ChatDeepSeek
 from langchain_ollama import ChatOllama
-from pydantic import SecretStr
-
-from core.redis_client import redis_client
 from schemas.agent import BodyInfoResultSchema
 from schemas.body_info import PlanIn
-
-from schemas.body_info import PlanOut
 
 load_dotenv(Path(__file__).resolve().parent.parent/ ".env")
 
@@ -27,7 +19,7 @@ load_dotenv(Path(__file__).resolve().parent.parent/ ".env")
 
 #本地ollama调用
 llm = ChatOllama(
-    model = "qwen3.5:9B",
+    model = "qwen3.5:9b",
     temperature = 1,
     reasoning=False,
 )
@@ -46,7 +38,7 @@ System_prompt="""
    - 若BMI在18.5-23.9之间，主目标为**身体重组（增肌减脂同步）** 或**增肌**（根据用户倾向，默认重组）。
    - 若BMI < 18.5，主目标为**增肌增重**（热量盈余200-300大卡）。
 3. **制定计划原则**：
-   - 动作选择：必须覆盖**下肢（蹲/推）、上肢推（胸）、上肢拉（背）、核心**四大基础模式，共4-5个动作。
+   - 动作选择：必须覆盖**下肢（蹲/推）、上肢推（胸）、上肢拉（背）、核心**四大基础模式，每个部位2-4个动作，按天分开。
    - 组数与次数：新手/重组期采用3-4组 × 10-15次（兼顾肌耐力与肌肥大）。
    - 器材重量估算：针对初学者默认采用轻中量（如哑铃推荐男性6-12kg，女性3-6kg），需在动作旁标注“建议从该重量试起，以RPE 7-8（保留1-2次余力）为准”。
 4. **饮食热量计算**（必须使用 Mifflin-St Jeor 公式）：
