@@ -1,8 +1,8 @@
-from models import AsyncSession
-from models.user import EmailCode, User
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.models.user import EmailCode, User
 from sqlalchemy import select,exists
 from datetime import datetime,timedelta
-from schemas.user_schemas import UserCreateSchema
+from app.schemas.user import UserCreateSchema
 
 class EmailCodeRepository:
     def __init__(self,session:AsyncSession):

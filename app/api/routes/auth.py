@@ -4,20 +4,20 @@ from typing import Annotated
 
 from sqlalchemy.util import await_only
 
-from core.auth import create_access_token
-from dependencies import get_mail,get_session
+from app.core.security import create_access_token
+from app.api.dependencies import get_mail,get_session
 from fastapi_mail import FastMail,MessageSchema,MessageType
-from models import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncSession
 import string
 import random
 from aiosmtplib import SMTPResponseException
 
-from models.user import User
-from repository.user_repo import EmailCodeRepository,UserRepository
-from schemas import ResponseOut
-from schemas.user_schemas import RegisterIn, UserCreateSchema, LoginIn, LoginOut
+from app.models.user import User
+from app.repositories.user import EmailCodeRepository,UserRepository
+from app.schemas.common import ResponseOut
+from app.schemas.user import RegisterIn, UserCreateSchema, LoginIn, LoginOut
 
-from core.redis_client import redis_client
+from app.integrations.redis import redis_client
 router = APIRouter(prefix="/auth",tags=["user"])
 
 @router.get("/code",response_model=ResponseOut)

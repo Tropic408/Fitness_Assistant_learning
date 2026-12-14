@@ -6,10 +6,10 @@ import uuid
 
 from fastapi import APIRouter,Depends
 
-from core.agent import generate_plan
-from core.redis_client import redis_client
-from schemas.body_info import PlanIn,PlanOut
-from core.auth import get_current_user_id
+from app.services.agent import generate_plan
+from app.integrations.redis import redis_client
+from app.schemas.plan import PlanIn,PlanOut
+from app.core.security import get_current_user_id
 
 router = APIRouter(prefix="/plan")
 

@@ -1,14 +1,14 @@
 import os
-from pathlib import Path
 
 from fastapi_mail import FastMail,ConnectionConfig
 from pydantic import SecretStr,EmailStr
-from dotenv import load_dotenv
 
-load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+from app.core.config import load_environment
+
+load_environment()
 
 
-def create_mail_insatance()->FastMail:
+def create_mail_instance()->FastMail:
     """创建fastmail实例（每次调用后返回新实例，线程/协程安全）"""
     mail_config = ConnectionConfig(
         MAIL_USERNAME=os.getenv("MAIL_USERNAME"),

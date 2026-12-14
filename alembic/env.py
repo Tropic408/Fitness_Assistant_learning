@@ -1,6 +1,5 @@
 import os
 import asyncio
-from pathlib import Path
 from logging.config import fileConfig
 
 from sqlalchemy import pool
@@ -9,10 +8,12 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 
-from dotenv import load_dotenv
-load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+from app.core.config import load_environment
 
-from models import Base
+load_environment()
+
+from app.db.base import Base
+import app.models  # Register all models for Alembic metadata.
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

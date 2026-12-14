@@ -1,7 +1,6 @@
 """JWT authentication helpers built on PyJWT."""
 
 import os
-from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
@@ -9,9 +8,10 @@ import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from dotenv import load_dotenv
 
-load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+from app.core.config import load_environment
+
+load_environment()
 
 JWT_SECRET_KEY = os.getenv(
     "JWT_SECRET_KEY",
